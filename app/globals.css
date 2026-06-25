@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: #04120e;
+  color: #F3E8C9;
+  overflow-x: hidden;
+}
+
+/* Refined, slim scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #04120e;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a4f43;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C8A96A;
+}
+
+::selection {
+  background: rgba(200, 169, 106, 0.3);
+  color: #FAF4E6;
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans uppercase text-gold tracking-luxe text-[11px] sm:text-xs font-medium;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-gold/20;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Thin gold gradient rule */
+  .gold-rule {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(200, 169, 106, 0.6),
+      transparent
+    );
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(200, 169, 106, 0.16);
+  }
+
+  .glass-dark {
+    background: rgba(4, 18, 14, 0.55);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(200, 169, 106, 0.14);
+  }
+}
+
+/* Animated gold shimmer for headline accents */
+.shimmer-text {
+  background: linear-gradient(
+    100deg,
+    #C8A96A 20%,
+    #F3E8C9 40%,
+    #D9C193 55%,
+    #C8A96A 75%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Grain overlay for premium texture */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .shimmer-text {
+    animation: none;
+  }
+}
